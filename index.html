@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Efnatali Cargo — Amanah, Cepat, dan Terpercaya</title>
+<meta name="description" content="Efnatali Cargo — Ekspedisi Udara, Darat, dan Sewa Box Truck. Cek tarif, booking, dan lacak kiriman Anda secara online.">
+<link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+<link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap)" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0d2b5e;
+    --navy-light: #17407f;
+    --navy-dark: #081b3e;
+    --yellow: #f5a623;
+    --yellow-light: #ffc861;
+    --red: #e64a35;
+    --gray-bg: #f5f7fb;
+    --text: #1c2530;
+    --muted: #6b7688;
+    --white: #ffffff;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(13,43,94,0.10);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--text);
+    background:var(--gray-bg);
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{font-family:'Poppins', sans-serif; line-height:1.25;}
+  a{text-decoration:none; color:inherit;}
+  img{max-width:100%; display:block;}
+  .container{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .section{padding:80px 0;}
+  .section-tight{padding:56px 0;}
+  .eyebrow{
+    display:inline-block; font-weight:700; font-size:13px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--red); margin-bottom:12px;
+  }
+  .section-title{font-size:32px; font-weight:800; color:var(--navy); margin-bottom:14px;}
+  .section-sub{color:var(--muted); font-size:16px; max-width:640px; margin-bottom:40px;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 26px; border-radius:999px; font-weight:700; font-size:15px;
+    cursor:pointer; border:none; transition:.2s ease; white-space:nowrap;
+  }
+  .btn-primary{background:var(--yellow); color:var(--navy-dark);}
+  .btn-primary:hover{background:var(--yellow-light); transform:translateY(-1px);}
+  .btn-outline{background:transparent; border:2px solid var(--white); color:var(--white);}
+  .btn-outline:hover{background:rgba(255,255,255,.12);}
+  .btn-navy{background:var(--navy); color:var(--white);}
+  .btn-navy:hover{background:var(--navy-light);}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky; top:0; z-index:100; background:var(--white);
+    box-shadow:0 2px 12px rgba(13,43,94,0.08);
+  }
+  .nav-wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; max-width:1180px; margin:0 auto;
+  }
+  .logo-link{display:flex; align-items:center; gap:10px;}
+  .logo-badge{
+    width:42px; height:42px; border-radius:50%;
+    background:conic-gradient(from 200deg, var(--navy), var(--yellow), var(--navy));
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:800; font-size:14px; flex-shrink:0;
+  }
+  .logo-text{font-family:'Poppins', sans-serif; font-weight:800; font-size:20px; line-height:1;}
+  .logo-text .navy-part{color:var(--navy);}
+  .logo-text .red-part{color:var(--red);}
+  .logo-img{height:40px; width:auto;}
+
+  nav.main-nav ul{display:flex; gap:32px; list-style:none;}
+  nav.main-nav a{font-weight:600; font-size:15px; color:var(--text);}
+  nav.main-nav a:hover{color:var(--red);}
+  .nav-actions{display:flex; align-items:center; gap:14px;}
+  .nav-actions .btn{padding:10px 20px; font-size:14px;}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:24px; height:2px; background:var(--navy);}
+
+  @media(max-width:900px){
+    nav.main-nav{
+      position:fixed; top:70px; left:0; right:0; background:#fff;
+      flex-direction:column; padding:20px 24px; box-shadow:0 8px 20px rgba(0,0,0,.08);
+      transform:translateY(-150%); transition:.25s ease; z-index:99;
+    }
+    nav.main-nav.open{transform:translateY(0);}
+    nav.main-nav ul{flex-direction:column; gap:18px;}
+    .burger{display:flex;}
+    .nav-actions .btn-outline-nav{display:none;}
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative; background:var(--navy); color:#fff; overflow:hidden;
+    padding:70px 0 100px;
+  }
+  .hero::before, .hero::after{
+    content:""; position:absolute; width:140px; height:100%; top:0;
+    background:var(--yellow); transform:skewX(-18deg); opacity:.95;
+  }
+  .hero::before{right:8%;}
+  .hero::after{right:18%; opacity:.55;}
+  .hero-grid{
+    position:relative; z-index:2; display:grid; grid-template-columns:1.15fr .85fr;
+    gap:40px; align-items:center;
+  }
+  .hero-tag{
+    display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25);
+    padding:6px 16px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:22px;
+  }
+  .hero h1{font-size:44px; font-weight:800; margin-bottom:16px;}
+  .hero h1 span{color:var(--yellow);}
+  .hero p.lead{font-size:17px; color:rgba(255,255,255,.82); max-width:520px; margin-bottom:30px;}
+  .hero-cta{display:flex; gap:14px; margin-bottom:44px; flex-wrap:wrap;}
+  .hero-stats{display:flex; gap:34px; flex-wrap:wrap;}
+  .hero-stats div strong{display:block; font-size:26px; font-weight:800; color:var(--yellow);}
+  .hero-stats div span{font-size:13px; color:rgba(255,255,255,.75);}
+
+  .hero-truck{position:relative; z-index:2;}
+  .hero-truck-box{
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.15);
+    border-radius:var(--radius); padding:26px; backdrop-filter:blur(2px);
+  }
+
+  /* ===== SEARCH WIDGET ===== */
+  .search-card{
+    position:relative; z-index:5; background:#fff; border-radius:var(--radius);
+    box-shadow:var(--shadow); margin-top:-58px; padding:8px;
+  }
+  .tabs{display:flex; gap:6px; padding:10px 10px 0;}
+  .tab-btn{
+    flex:1; padding:14px 10px; border:none; background:transparent; border-radius:10px 10px 0 0;
+    font-weight:700; color:var(--muted); cursor:pointer; font-size:15px;
+  }
+  .tab-btn.active{background:var(--gray-bg); color:var(--navy);}
+  .tab-panel{display:none; padding:22px;}
+  .tab-panel.active{display:block;}
+  .form-row{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .form-row.two{grid-template-columns:1fr 1fr;}
+  @media(max-width:800px){.form-row, .form-row.two{grid-template-columns:1fr 1fr;}}
+  @media(max-width:520px){.form-row, .form-row.two{grid-template-columns:1fr;}}
+  .field label{display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:.03em;}
+  .field input, .field select{
+    width:100%; padding:12px 14px; border-radius:10px; border:1.5px solid #e3e7f0;
+    font-size:14px; font-family:inherit; background:#fbfcfe;
+  }
+  .field input:focus, .field select:focus{outline:none; border-color:var(--yellow);}
+  .tab-submit{margin-top:18px; display:flex; justify-content:flex-end;}
+  .result-box{
+    margin-top:18px; padding:18px; border-radius:12px; background:#eef4ff;
+    border:1px dashed var(--navy-light); font-size:14px; display:none;
+  }
+  .result-box.show{display:block;}
+  .result-box strong{color:var(--navy); font-size:18px;}
+
+  /* ===== VALUE STRIP ===== */
+  .value-strip{background:#fff; padding:40px 0; border-bottom:1px solid #eceff5;}
+  .value-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center;}
+  @media(max-width:800px){.value-grid{grid-template-columns:1fr 1fr;}}
+  .value-item .icon{
+    width:52px; height:52px; border-radius:14px; background:var(--gray-bg);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 12px;
+    font-size:22px;
+  }
+  .value-item h4{font-size:15px; margin-bottom:4px;}
+  .value-item p{font-size:13px; color:var(--muted);}
+
+  /* ===== SERVICES ===== */
+  .service-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  @media(max-width:900px){.service-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:#fff; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
+    display:flex; flex-direction:column;
+  }
+  .service-head{padding:26px 26px 0;}
+  .service-icon{
+    width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    font-size:24px; color:#fff; margin-bottom:16px;
+  }
+  .service-card:nth-child(1) .service-icon{background:var(--navy);}
+  .service-card:nth-child(2) .service-icon{background:var(--red);}
+  .service-card:nth-child(3) .service-icon{background:var(--yellow); color:var(--navy-dark);}
+  .service-card h3{font-size:19px; margin-bottom:8px;}
+  .service-card p.desc{font-size:14px; color:var(--muted); margin-bottom:18px;}
+  .service-body{padding:0 26px 26px; margin-top:auto;}
+  .service-list{list-style:none; font-size:13.5px; color:var(--text); margin-bottom:20px;}
+  .service-list li{padding:6px 0; border-bottom:1px dashed #e7eaf1; display:flex; justify-content:space-between;}
+  .service-list li span:last-child{font-weight:700; color:var(--navy);}
+  .service-card .btn{width:100%;}
+
+  /* ===== QUOTE FORM ===== */
+  .quote-section{background:var(--navy); color:#fff;}
+  .quote-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+  @media(max-width:900px){.quote-grid{grid-template-columns:1fr;}}
+  .quote-section .section-title, .quote-section .eyebrow{color:#fff;}
+  .quote-section .eyebrow{color:var(--yellow);}
+  .quote-section .section-sub{color:rgba(255,255,255,.75);}
+  .quote-form{background:#fff; border-radius:var(--radius); padding:28px; color:var(--text);}
+  .quote-form .field{margin-bottom:16px;}
+  .quote-form textarea{
+    width:100%; padding:12px 14px; border-radius:10px; border:1.5px solid #e3e7f0;
+    font-family:inherit; font-size:14px; min-height:90px; resize:vertical;
+  }
+  .quote-benefits{list-style:none;}
+  .quote-benefits li{display:flex; gap:12px; margin-bottom:18px; align-items:flex-start;}
+  .quote-benefits .bullet{
+    width:28px; height:28px; border-radius:50%; background:var(--yellow); color:var(--navy-dark);
+    display:flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0; font-size:13px;
+  }
+
+  /* ===== BRANCHES ===== */
+  .branch-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:16px;}
+  @media(max-width:900px){.branch-grid{grid-template-columns:repeat(3,1fr);}}
+  @media(max-width:560px){.branch-grid{grid-template-columns:repeat(2,1fr);}}
+  .branch-card{
+    background:#fff; border-radius:12px; padding:18px 10px; text-align:center;
+    box-shadow:0 4px 14px rgba(13,43,94,.06); font-weight:700; font-size:14px; color:var(--navy);
+    border-bottom:3px solid var(--yellow);
+  }
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--navy-dark); color:rgba(255,255,255,.8); padding:56px 0 24px;}
+  .footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr 1.2fr; gap:36px; margin-bottom:40px;}
+  @media(max-width:800px){.footer-grid{grid-template-columns:1fr 1fr;}}
+  footer h4{color:#fff; font-size:15px; margin-bottom:16px;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:10px; font-size:14px;}
+  footer ul li a:hover{color:var(--yellow);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.1); padding-top:20px; font-size:13px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="logo-link">
+      <img src="logo.png" alt="Efnatali Cargo" class="logo-img" onerror="this.style.display='none'">
+      <div class="logo-text"><span class="navy-part">EFNATALI</span> <span class="red-part">CARGO</span></div>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#tarif">Cek Tarif</a></li>
+        <li><a href="#lacak">Lacak Kiriman</a></li>
+        <li><a href="#cabang">Cabang</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="#tarif" class="btn btn-navy">Cek Tarif</a>
+      <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="beranda">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-tag">🚚 Sejak 1992 · 10 Kota di Jawa</span>
+        <h1>Amanah, Cepat, dan <span>Terpercaya</span><br>untuk Setiap Kiriman Anda</h1>
+        <p class="lead">Efnatali Cargo melayani pengiriman via udara, darat, dan sewa kendaraan box ke seluruh Jawa & Bali. Cek tarif dan lacak kiriman Anda langsung dari sini.</p>
+        <div class="hero-cta">
+          <a href="#tarif" class="btn btn-primary">Cek Tarif Sekarang</a>
+          <a href="#layanan" class="btn btn-outline">Lihat Layanan</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>30+</strong><span>Tahun Pengalaman</span></div>
+          <div><strong>10</strong><span>Kantor Cabang</span></div>
+          <div><strong>3</strong><span>Jenis Layanan Utama</span></div>
+        </div>
+      </div>
+      <div class="hero-truck">
+        <div class="hero-truck-box">
+          <h3 style="margin-bottom:10px;">"Menapak Kedepan Menjemput Tantangan"</h3>
+          <p style="color:rgba(255,255,255,.75); font-size:14px;">Jaringan cabang: Jakarta, Bandung, Semarang, Cirebon, Solo, Yogyakarta, Surabaya, Purwokerto, Tegal, Glodok.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEARCH WIDGET (Cek Tarif / Lacak Paket) ===== -->
+<div class="container">
+  <div class="search-card" id="tarif">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tarifTab">📦 Cek Tarif</button>
+      <button class="tab-btn" data-tab="lacakTab" id="lacakTabBtn">📍 Lacak Paket</button>
+    </div>
+
+    <!-- Cek Tarif Panel -->
+    <div class="tab-panel active" id="tarifTab">
+      <form id="tarifForm">
+        <div class="form-row">
+          <div class="field">
+            <label>Layanan</label>
+            <select id="jenisLayanan">
+              <option value="udara">Via Udara</option>
+              <option value="darat">Via Darat</option>
+              <option value="box">Sewa Box Truck</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Asal</label>
+            <select id="asal">
+              <option>Jakarta</option><option>Bandung</option><option>Semarang</option>
+              <option>Cirebon</option><option>Solo</option><option>Yogyakarta</option>
+              <option>Surabaya</option><option>Purwokerto</option><option>Tegal</option><option>Glodok</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tujuan</label>
+            <select id="tujuan">
+              <option>Surabaya</option><option>Jakarta</option><option>Bandung</option>
+              <option>Semarang</option><option>Cirebon</option><option>Solo</option>
+              <option>Yogyakarta</option><option>Purwokerto</option><option>Tegal</option><option>Glodok</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Berat (kg)</label>
+            <input type="number" id="berat" min="1" value="10" required>
+          </div>
+        </div>
+        <div class="tab-submit">
+          <button type="submit" class="btn btn-primary">Hitung Estimasi Tarif</button>
+        </div>
+      </form>
+      <div class="result-box" id="tarifResult"></div>
+    </div>
+
+    <!-- Lacak Paket Panel -->
+    <div class="tab-panel" id="lacakTab">
+      <form id="lacakForm">
+        <div class="form-row two">
+          <div class="field">
+            <label>Nomor Resi</label>
+            <input type="text" id="noResi" placeholder="Contoh: EFN2608100123" required>
+          </div>
+          <div class="field" style="display:flex; align-items:flex-end;">
+            <button type="submit" class="btn btn-primary" style="width:100%;">Lacak Kiriman</button>
+          </div>
+        </div>
+      </form>
+      <div class="result-box" id="lacakResult"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VALUE STRIP ===== -->
+<section class="value-strip">
+  <div class="container value-grid">
+    <div class="value-item"><div class="icon">🕒</div><h4>Sejak 1992</h4><p>Lebih dari 3 dekade pengalaman</p></div>
+    <div class="value-item"><div class="icon">🏢</div><h4>10 Kota Cabang</h4><p>Jaringan fisik di seluruh Jawa</p></div>
+    <div class="value-item"><div class="icon">🔒</div><h4>Amanah</h4><p>Kiriman terjamin & terlacak</p></div>
+    <div class="value-item"><div class="icon">⚡</div><h4>Cepat</h4><p>Layanan ekspres & reguler</p></div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section" id="layanan">
+  <div class="container">
+    <span class="eyebrow">Layanan Kami</span>
+    <h2 class="section-title">Tiga Layanan Inti untuk Kebutuhan Logistik Anda</h2>
+    <p class="section-sub">Pilih layanan sesuai kebutuhan pengiriman Anda — dari kargo udara cepat hingga sewa armada box truck khusus.</p>
+
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-head">
+          <div class="service-icon">✈️</div>
+          <h3>Pengiriman Via Udara</h3>
+          <p class="desc">Layanan port-to-port, ONS, dan reguler untuk kiriman lintas kota yang membutuhkan kecepatan.</p>
+        </div>
+        <div class="service-body">
+          <ul class="service-list">
+            <li><span>Estimasi Waktu</span><span>1–2 Hari</span></li>
+            <li><span>Tipe</span><span>Port-to-Port / ONS</span></li>
+          </ul>
+          <a href="#tarif" class="btn btn-navy">Cek Tarif Udara</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-head">
+          <div class="service-icon">🚛</div>
+          <h3>Pengiriman Via Darat</h3>
+          <p class="desc">Layanan darat express, LTL/FTL, untuk distribusi rutin ke seluruh Jawa & Bali.</p>
+        </div>
+        <div class="service-body">
+          <ul class="service-list">
+            <li><span>Estimasi Waktu</span><span>2–4 Hari</span></li>
+            <li><span>Tipe</span><span>Express / LTL / FTL</span></li>
+          </ul>
+          <a href="#tarif" class="btn btn-navy">Cek Tarif Darat</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-head">
+          <div class="service-icon">📦</div>
+          <h3>Sewa Kendaraan Box</h3>
+          <p class="desc">Box truck city-to-city dan sewa armada untuk kebutuhan pengiriman khusus.</p>
+        </div>
+        <div class="service-body">
+          <ul class="service-list">
+            <li><span>Ketersediaan</span><span>Cek Real-Time</span></li>
+            <li><span>Tipe</span><span>City-to-City / Custom</span></li>
+          </ul>
+          <a href="#kontak" class="btn btn-navy">Ajukan Sewa</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUOTE FORM ===== -->
+<section class="section quote-section" id="kontak">
+  <div class="container quote-grid">
+    <div>
+      <span class="eyebrow">Kargo Besar / Kontrak B2B</span>
+      <h2 class="section-title">Butuh Penawaran Khusus?</h2>
+      <p class="section-sub">Untuk kebutuhan kargo dalam volume besar atau kontrak pengiriman berkala, tim kami akan menyiapkan penawaran khusus sesuai kebutuhan bisnis Anda.</p>
+      <ul class="quote-benefits">
+        <li><span class="bullet">1</span><span>Harga kompetitif untuk volume tinggi & pelanggan korporat.</span></li>
+        <li><span class="bullet">2</span><span>Skema termin penagihan berkala (B2B).</span></li>
+        <li><span class="bullet">3</span><span>Dukungan prioritas dari tim cabang terdekat.</span></li>
+      </ul>
+    </div>
+    <form class="quote-form" onsubmit="event.preventDefault(); alert('Terima kasih! Permintaan penawaran Anda telah tercatat. Tim kami akan menghubungi Anda segera.');">
+      <div class="field"><label>Nama Perusahaan / Pribadi</label><input type="text" required></div>
+      <div class="field"><label>Nomor WhatsApp</label><input type="tel" required></div>
+      <div class="field"><label>Kebutuhan Pengiriman</label><textarea placeholder="Jelaskan jenis kargo, volume, frekuensi, rute, dsb." required></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Permintaan Penawaran</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== BRANCHES ===== -->
+<section class="section" id="cabang" style="background:#fff;">
+  <div class="container">
+    <span class="eyebrow">Jaringan Cabang</span>
+    <h2 class="section-title">Melayani 10 Kota di Jawa</h2>
+    <p class="section-sub">Hubungi cabang terdekat untuk layanan lebih cepat, atau gunakan kanal digital kami untuk transaksi mandiri.</p>
+    <div class="branch-grid">
+      <div class="branch-card">Jakarta</div>
+      <div class="branch-card">Bandung</div>
+      <div class="branch-card">Semarang</div>
+      <div class="branch-card">Cirebon</div>
+      <div class="branch-card">Solo</div>
+      <div class="branch-card">Yogyakarta</div>
+      <div class="branch-card">Surabaya</div>
+      <div class="branch-card">Purwokerto</div>
+      <div class="branch-card">Tegal</div>
+      <div class="branch-card">Glodok</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo-text" style="margin-bottom:14px;"><span style="color:#fff;">EFNATALI</span> <span class="red-part">CARGO</span></div>
+        <p style="font-size:14px; max-width:280px;">PT Efnatali Citra Varia — melayani ekspedisi kargo nasional sejak 1992. "Menapak Kedepan Menjemput Tantangan."</p>
+      </div>
+      <div>
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="#layanan">Via Udara</a></li>
+          <li><a href="#layanan">Via Darat</a></li>
+          <li><a href="#layanan">Sewa Box Truck</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Perusahaan</h4>
+        <ul>
+          <li><a href="#beranda">Tentang Kami</a></li>
+          <li><a href="#cabang">Cabang</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak (Yogyakarta)</h4>
+        <ul>
+          <li>📞 0274 626228</li>
+          <li>📞 0274 627222</li>
+          <li>💬 0815 7802 2735</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 PT Efnatali Citra Varia. Seluruh hak cipta dilindungi.</span>
+      <span>Efnatali Digital Ecosystem</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mainNav = document.getElementById('mainNav');
+  burgerBtn.addEventListener('click', () => mainNav.classList.toggle('open'));
+
+  // Tab switching (Cek Tarif / Lacak Paket)
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Demo tariff calculator (placeholder logic — replace with real rate API in Phase 2)
+  const rateTable = { udara: 18000, darat: 9000, box: 350000 };
+  document.getElementById('tarifForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const jenis = document.getElementById('jenisLayanan').value;
+    const asal = document.getElementById('asal').value;
+    const tujuan = document.getElementById('tujuan').value;
+    const berat = parseFloat(document.getElementById('berat').value) || 1;
+    const box = document.getElementById('tarifResult');
+
+    if (asal === tujuan) {
+      box.innerHTML = "Asal dan tujuan tidak boleh sama.";
+      box.classList.add('show');
+      return;
+    }
+
+    let estimasi;
+    let waktu;
+    if (jenis === 'box') {
+      estimasi = rateTable.box;
+      waktu = "1–2 hari (sewa per unit)";
+    } else {
+      estimasi = rateTable[jenis] * berat;
+      waktu = jenis === 'udara' ? "1–2 hari" : "2–4 hari";
+    }
+
+    box.innerHTML = `
+      Estimasi tarif <strong>${asal} → ${tujuan}</strong> (${jenis === 'box' ? 'Sewa Box Truck' : jenis === 'udara' ? 'Via Udara' : 'Via Darat'}):<br>
+      <strong>Rp ${estimasi.toLocaleString('id-ID')}</strong> &nbsp;·&nbsp; Estimasi tiba: ${waktu}<br>
+      <span style="font-size:12px; color:#6b7688;">*Estimasi awal, tarif final dikonfirmasi tim cabang.</span>
+    `;
+    box.classList.add('show');
+  });
+
+  // Demo tracking lookup (placeholder — replace with real tracking API in Phase 2)
+  document.getElementById('lacakForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const resi = document.getElementById('noResi').value.trim();
+    const box = document.getElementById('lacakResult');
+    if (!resi) return;
+    box.innerHTML = `
+      Status kiriman <strong>${resi}</strong>:<br>
+      🟢 Diambil dari cabang asal → 🟡 Dalam perjalanan (transit) → ⚪ Tiba di tujuan<br>
+      <span style="font-size:12px; color:#6b7688;">*Data contoh — integrasi tracking real-time akan aktif pada Fase 2.</span>
+    `;
+    box.classList.add('show');
+  });
+</script>
+
+</body>
+</html>
